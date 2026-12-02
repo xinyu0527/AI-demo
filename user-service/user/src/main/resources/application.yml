@@ -1,0 +1,53 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # TODO: 将 127.0.0.1 改为虚拟机 MySQL 的地址，库名默认 biz_demo（可自行调整）
+    url: jdbc:mysql://127.0.0.1:3306/biz_demo?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    # TODO: 填写虚拟机 MySQL 的账号与密码
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  sql:
+    init:
+      mode: never
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+mybatis-plus:
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+
+auth:
+  jwt:
+    # TODO: 生产环境务必覆盖为随机密钥（长度不少于 32 字节）
+    secret: demo-only-secret-change-me-0123456789abcdef
+    expire-seconds: 7200
+    header-name: Authorization
+    token-prefix: "Bearer "
+  exclude-paths:
+    - /v1/users/login
+    - /v1/users/register
+    - /error
+
+demo:
+  user:
+    init-admin: false
